@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Amer Cris Venus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f0f7f2;
+            color: #183b2a;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: #073b25;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+        }
+
+        nav h2 {
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: #d8f3df;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #6cff9b;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #064e32, #087f4f, #19a765);
+            color: white;
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #d9fbe5;
+            margin-bottom: 25px;
+        }
+
+        .hero span {
+            color: #a5ffbc;
+        }
+
+        .hero button {
+            padding: 13px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #c6ffda;
+            color: #07532e;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero button:hover {
+            background: white;
+            transform: translateY(-4px);
+        }
+
+        /* GENERAL SECTIONS */
+        section {
+            padding: 65px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            color: #07532e;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #66816f;
+        }
+
+        
+/* PROFILE WITH PHOTO */
+.profile-card {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,70,35,0.08);
+    border-left: 6px solid #16a05b;
+}
+
+.profile-layout {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.profile-photo {
+    width: 280px;
+    height: 370px;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 15px;
+    border: 5px solid #d9f8e2;
+    box-shadow: 0 5px 15px rgba(0,70,35,0.12);
+}
+
+.profile-details {
+    flex: 1;
+}
+
+.profile-details h3 {
+    color: #087a43;
+    margin-bottom: 22px;
+    font-size: 24px;
+}
+
+@media (max-width: 768px) {
+    .profile-layout {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-photo {
+        width: 220px;
+        height: 280px;
+    }
+
+    .profile-details {
+        width: 100%;
+        text-align: left;
+    }
+}
+
+        /* ACTIVITIES */
+        #activities {
+            background: #e5f2e9;
+        }
+
+        .activity-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .activity-card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,70,35,0.07);
+            transition: 0.3s;
+            border-bottom: 4px solid #18a45d;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,80,40,0.15);
+        }
+
+        .activity-number {
+            width: 55px;
+            height: 55px;
+            background: #d9f8e2;
+            color: #087a43;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 18px;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .activity-card h3 {
+            color: #07532e;
+            margin-bottom: 10px;
+        }
+
+        .activity-card p {
+            color: #718579;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .activity-card a {
+            display: inline-block;
+            background: #087f4f;
+            color: white;
+            text-decoration: none;
+            padding: 11px 25px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .activity-card a:hover {
+            background: #064e32;
+            transform: scale(1.05);
+        }
+
+/* QUIZZES AND EXAMS */
+#quizzes {
+    background: #e5f2e9;
+}
+
+.quiz-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.quiz-card {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,70,35,0.07);
+    transition: 0.3s;
+    border-bottom: 4px solid #18a45d;
+}
+
+.quiz-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,80,40,0.15);
+}
+
+.quiz-icon {
+    width: 55px;
+    height: 55px;
+    background: #d9f8e2;
+    color: #087a43;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+    font-size: 25px;
+}
+
+.quiz-card h3 {
+    color: #07532e;
+    margin-bottom: 10px;
+}
+
+.quiz-card p {
+    color: #718579;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.quiz-card a {
+    display: inline-block;
+    background: #087f4f;
+    color: white;
+    text-decoration: none;
+    padding: 11px 25px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.quiz-card a:hover {
+    background: #064e32;
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .quiz-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+        /* FOOTER */
+        footer {
+            background: #073b25;
+            color: #d8f3df;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #70e99a;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 75px 5%;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .info {
+                grid-template-columns: 1fr;
+            }
+
+            .activity-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 45px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <h2>MY PORTFOLIO.</h2>
+
+        <div>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#activities">Activities</a>
+            <a href="#quizzes">Quizzes & Exams</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero" id="home">
+        <h1>MY <span>PORTFOLIO</span></h1>
+
+        <p>
+            Welcome to my personal portfolio website.
+            Explore my profile and academic activities.
+        </p>
+
+        <a href="#activities">
+            <button>Explore My Activities</button>
+        </a>
+    </div>
+
+    
+<!-- ABOUT / PROFILE -->
+<section id="about">
+
+    <div class="section-title">
+        <h2>STUDENT PROFILE</h2>
+        <p>Get to know more about me and my academic background.</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-layout">
+
+            <!-- PROFILE PHOTO -->
+            <img src="image1.jpeg"
+                 alt="Amer Cris Venus"
+                 class="profile-photo">
+
+            <!-- PERSONAL INFORMATION -->
+            <div class="profile-details">
+
+                <h3>Personal Information</h3>
+
+                <div class="info">
+
+                    <div class="info-item">
+                        <small><b>NAME:</b></small>
+                        <p>Venus, Amer Cris A.</p>
+                    </div>
+
+                    <div class="info-item">
+                        <small><b>YEAR / SECTION:</b></small>
+                        <p>1D</p>
+                    </div>
+
+                    <div class="info-item">
+                        <small><b>SCHOOL:</b></small>
+                        <p>Central Bicol State University of Agriculture</p>
+                    </div>
+
+                    <div class="info-item">
+                        <small><b>COURSE:</b></small>
+                        <p>Bachelor of Science in Information Technology</p>
+                    </div>
+
+                    <div class="info-item">
+                        <small><b>SUBJECT:</b></small>
+                        <p>CC101 - Introduction to Computing</p>
+                    </div>
+
+                    <div class="info-item">
+                        <small><b>INSTRUCTOR:</b></small>
+                        <p>Jacelyn Mae Baluro</p>
+                    </div>
+
+                    <div class="info-item">
+                        <small><b>SCHOOL YEAR:</b></small>
+                        <p>2026 - 2027</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+    <!-- ACTIVITIES -->
+    <section id="activities">
+
+        <div class="section-title">
+            <h2>MY ACTIVITIES</h2>
+            <p>The activities I have completed in CC101.</p>
+        </div>
+
+        <div class="activity-container">
+
+            <div class="activity-card">
+                <div class="activity-number">01</div>
+                <h3>Activity 1</h3>
+                <p>Human Algorithm</p>
+                <a href="https://drive.google.com/file/d/1W_49T6iWTDgzGHfr0H0PqVMLUCkHXjMp/view?usp=sharing" target="_blank">View Activity</a>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-number">02</div>
+                <h3>Activity 2</h3>
+                <p>The Evolution of Computing Technology</p>
+                <a href="https://drive.google.com/file/d/1JBlY6RLbi6z7K261RtUwYJrCLXmAlNIG/view?usp=sharing" target="_blank">View Activity</a>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-number">03</div>
+                <h3>Activity 3.1</h3>
+                <p>Computer Organization</p>
+                <a href="https://drive.google.com/file/d/12bQ4J2xQ4RhOl8O7vWZrq0usZE8zdvCf/view?usp=sharing" target="_blank">View Activity</a>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-number">04</div>
+                <h3>Activity 3.2</h3>
+                <p>Computing Technology Presentation</p>
+                <a href="https://docs.google.com/presentation/d/15SNflgAvLqZI1U19F199L2ja0HIl6tSi/edit?slide=id.p1#slide=id.p1" target="_blank">View Activity</a>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-number">05</div>
+                <h3>Activity 4</h3>
+                <p>Workstation</p>
+                <a href="https://docs.google.com/document/d/10hDEwW-IzbRiWbCkyW2BRv83YkYEiYc1/edit" target="_blank">View Activity</a>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-number">06</div>
+                <h3>Activity 5</h3>
+                <p>Types of Topology</p>
+                <a href="https://www.canva.com/design/DAHblze1EfA/1PPaXFXZcs3A7KGNFf1nBQ/edit" target="_blank">View Activity</a>
+            </div>
+
+        </div>
+    </section>
+
+
+
+<!-- QUIZZES AND EXAMINATIONS -->
+<section id="quizzes">
+
+    <div class="section-title">
+        <h2>QUIZZES & EXAMINATIONS</h2>
+        <p>My Quizes and Examination Results.</p>
+    </div>
+
+    <div class="quiz-container">
+
+        <!-- QUIZ -->
+        <div class="quiz-card">
+            <div class="quiz-icon">📝</div>
+            <h3>QUIZES</h3>
+            <p>CC101 Itroduction To Computing quizzes.</p>
+            <a href="https://drive.google.com/drive/folders/1_Z8bULRogDXvROMh0Bvt1Y5i00-i93J_?usp=drive_link" target="_blank">View Quiz</a>
+        </div>
+
+        <!-- EXAM -->
+        <div class="quiz-card">
+            <div class="quiz-icon">📚</div>
+            <h3>EXAM</h3>
+            <p>CC101 Exams.</p>
+            <a href="https://drive.google.com/drive/folders/1tR9CjMXHWYsS-GrDsrtOCGysWG-dyT0W?usp=drive_link" target="_blank">View Exam</a>
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <span>Amer Cris A. Venus</span> | CC101 Portfolio</p>
+        <p>Central Bicol State University of Agriculture</p>
+    </footer>
+
+</body>
+</html>
